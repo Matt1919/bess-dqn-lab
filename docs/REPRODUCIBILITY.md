@@ -1,7 +1,16 @@
 # Reproducibility
 
-Reference Python: 3.11.15. Exact library versions are in `requirements.txt` and
-`requirements-train.txt`. Default training runs on CPU with one Torch thread.
+Reference environment: Windows, Python 3.11.15, PyTorch 2.11.0+cu128,
+NumPy 2.4.4 and pandas 3.0.3. Training still runs on **CPU**, with one Torch
+thread; the wheel's CUDA suffix describes its build, not the training device.
+Base versions are in `requirements.txt` and `requirements-train.txt`. For the
+reference Torch build, install from `https://download.pytorch.org/whl/cu128`:
+
+```bash
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+```
+
+The smaller CPU-only wheel can run training, but is not the exact reference build.
 
 ```bash
 python -m pip install -r requirements-train.txt
@@ -21,8 +30,16 @@ The release keeps original code bytes for `core`, `agent`, `data`, `evaluation`,
 research commit is recorded in `models/n3/baseline_manifest.json`. New data and
 UI helpers are outside that frozen manifest and are covered by release tests.
 
-GitHub Actions checks app/data behavior on Linux and Windows and runs training
-reproduction on Linux. A configured workflow is not itself evidence of a pass;
+GitHub Actions checks app/data behavior on Linux and Windows and runs strict
+training reproduction on Windows, the original experiment platform. A configured workflow is not itself evidence of a pass;
 inspect the run for the current commit. The training verification is uploaded as
 a CI artifact. Earlier negative experiments remain in the versioned research
 archive, not overwritten by release training runs.
+
+The first Linux CI run completed custom-data training and all three default runs,
+but the exact-weight/history check failed (seed 7); sampled dates, scalers, chosen
+episode and update budget matched. The failed run is retained in GitHub Actions:
+https://github.com/Matt1919/bess-dqn-lab/actions/runs/47662530000 . No tolerance was
+relaxed and no weights were replaced. Cross-platform training is functional,
+but exact new weights are not guaranteed. Fixed-model inference passed on both
+operating systems and in the browser.
