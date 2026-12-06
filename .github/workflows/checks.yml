@@ -3,7 +3,7 @@ on: [push]
 permissions:
   contents: read
 jobs:
-  trace:
+  compatibility:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,16 +17,18 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path diagnosis-results -Force
           Get-CimInstance Win32_Processor | Select-Object Name,Manufacturer,NumberOfCores,NumberOfLogicalProcessors | ConvertTo-Json | Set-Content diagnosis-results/cpu.json
-      - name: Unchanged original trainer with observation hooks
-        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/default
-      - name: Repeat in a separate process
-        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/repeat
-      - name: Only constrain MKL instruction path to AVX2
+      - name: Initial forward pass with identical inputs and weights
+        run: python diagnostics/micro_forward.py --input diagnostics/micro-input.json --output diagnosis-results/micro-default.json
+      - name: Same forward pass using MKL compatible path
         env:
-          MKL_CBWR: AVX2
-        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/mkl-avx2
+          MKL_CBWR: COMPATIBLE
+        run: python diagnostics/micro_forward.py --input diagnostics/micro-input.json --output diagnosis-results/micro-compatible.json
+      - name: Unchanged trainer using MKL compatible path
+        env:
+          MKL_CBWR: COMPATIBLE
+        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/compatible
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: n3-environment-diagnosis
+          name: n3-compatible-path-diagnosis
           path: diagnosis-results
