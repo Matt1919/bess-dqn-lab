@@ -1,0 +1,22 @@
+{
+  "version": "round4-nstep-per-factorial-fixed-before-results",
+  "date": "2026-12-06",
+  "parent_commit": "f3cd4d5",
+  "cells": {"B0":{"n_step":1,"per":false},"N3":{"n_step":3,"per":false},"PER":{"n_step":1,"per":true},"N3_PER":{"n_step":3,"per":true}},
+  "edges": [["B0","N3"],["B0","PER"],["N3","N3_PER"],["PER","N3_PER"]],
+  "combined_reference": ["B0","N3_PER"],
+  "seeds": [7,19,42],
+  "training": "2025 Jan8-Aug31, original price data; 160 random full-day episodes,7680 environment steps",
+  "checkpoint": "2025 Sep-Oct cumulative validation return every10episodes, unchanged",
+  "unchanged": "Input5; hidden32-32; actions0,+10,-10MW; no masks; original battery/reward/cost; lr.001 Adam; gamma.99; batch64; replay20000; Huber; clip5; target hard-copy5episodes; original epsilon schedule",
+  "n_step": "Discounted sum of up to3 scaled rewards, gamma^actual_horizon bootstrap with Double-DQN selection. Flush shortened tails at day terminal; no cross-day rewards or terminal bootstrap.",
+  "per": {"alpha":0.5,"beta_start":0.4,"beta_end":1.0,"beta_schedule":"linear by environment steps across7680 steps","epsilon":0.000001,"priority":"abs pre-update TD error +epsilon; new entries use maximum priority seen, initialized1","sampling":"independent draws with replacement","importance":"(N*p)^(-beta), normalized by maximum over entire replay distribution; per-sample Huber times weight then batch mean","duplicate_updates":"maximum absolute TD error per repeated index"},
+  "paired_randomness": "Every cell consumes the original random day/exploration/uniform-replay stream on the original update clock, even when PER is used or n-step eligibility delays an update. Uniform n-step sampling filters not-yet-mature indices and uniformly fills from remaining eligible indices via a separate stream; PER uses a separate stream. Saved day sequences must match original. PER indices intentionally differ.",
+  "update_budget": "Same environment/update rule, but n-step can have fewer updates during initial replay maturation. Record actual update count and skipped count; do not hide or compensate with extra unplanned training.",
+  "evaluation": {"known_development_periods":["2026Q1","2026Q2","2026Q3","2026Oct-Nov"],"historical":"2025Nov-Dec descriptive only","pooled":"2026Jan-Nov descriptive only, not a substitute for period checks","fresh_audit":"None in this round; all evaluated prices already inspected. Passing means development candidate pending new data, never deployment-approved."},
+  "acceptance": "Per period: mean gain>=1%, positive lower95% paired7day-block-bootstrap daily profit gain, no regression in any of the9 established return/risk/projection metrics (floating point tolerance only), physical constraints pass. N3/PER compare B0. Combination must pass against B0 and both single cells; archive any monitored regression, retain all cells for factorial analysis even if singles fail.",
+  "interaction": "I=J(N3_PER)-J(N3)-J(PER)+J(B0); same-period mean seed return. Report paired7day-block-bootstrap95% interval; positive point estimate alone is not proof of synergy. Not a gate for policy promotion.",
+  "bootstrap":{"block_days":7,"resamples":2000,"seed":2026},
+  "scope":"Exactly four predeclared cells, no retuning alpha/beta/n/lr/budget after outcomes; no combination with earlier archived architecture or action changes. Original selected weights/history must be reproduced by generalized B0 trainer.",
+  "sources":["https://arxiv.org/abs/1710.02298","https://arxiv.org/abs/2011.14826"]
+}

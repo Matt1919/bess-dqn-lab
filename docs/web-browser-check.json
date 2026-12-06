@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "default inference",
+    "three-seed original metric verification",
+    "user CSV and download",
+    "invalid CSV error",
+    "Chinese UI",
+    "mobile layout"
+  ],
+  "postRequests": []
+}

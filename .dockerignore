@@ -1,0 +1,7 @@
+.git
+.venv
+__pycache__
+runs
+*.zip
+.streamlit/secrets.toml
+site

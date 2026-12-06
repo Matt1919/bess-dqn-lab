@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "Default demo rendered with charts and metrics",
+    "Real file upload, six-day backtest and ZIP download succeeded",
+    "Malformed price CSV rejected in the browser",
+    "Real default-data training completed through the UI and weights downloaded"
+  ]
+}

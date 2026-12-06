@@ -1,0 +1,18 @@
+{
+  "author": "AEMO",
+  "files": [
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202610_NSW1.CSV",
+      "raw_sha256": "a598e52c1aae2ea6e72cb9d1e52f44461b6b8ff9c584843fc283b6dc38ecb28d"
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/WebData/NEM/PRICEANDDEMAND/PRICE_AND_DEMAND_202611_NSW1.CSV",
+      "raw_sha256": "fe04162c6cf498a7bcf75bdf1ca17aa400f685c21d0f801154dd8f19f92e7abf"
+    }
+  ],
+  "retrieved_at_utc": "2026-12-06T09:00:32.092354+00:00",
+  "transform": "Five-minute interval END minus5min, average six values per30min, fixed AEST UTC+10",
+  "permission": "https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions",
+  "use": "Round3 audit only; two complete months, not fullQ4; final/revised prices",
+  "derived_sha256": "db681e528e0758b1db01353db021ad255754983c6fde58ffb0930c8f188e89d8"
+}

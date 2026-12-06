@@ -1,0 +1,28 @@
+{
+  "baseline": "original N3 / round 4, uniform replay, 3-step Double DQN",
+  "source_commit": "95fccd2",
+  "release_policy": "Reuse the original trainer, inference and battery constraints unchanged.",
+  "sha256": {
+    "dqnlab/__init__.py": "baeec6b34c21ea49846b7e94dd689d4582b1ac6d29447ec245a7ad7026aec9ef",
+    "dqnlab/agent.py": "88fdb4e31b42485a8dae7482120cf8eca1e85bb37fc8b33393f3255888f553f3",
+    "dqnlab/core.py": "d133e9be46b1d71ed9d5de6610990706e1fe8dd2588de7513253a88ab3869f3b",
+    "dqnlab/data.py": "01f95c92ecf5f2c11ca685857b50c736fc3bbb74411010c24674a8c399f849c6",
+    "dqnlab/evaluation.py": "8791eb63beff8515fd2c5a433e96f3ba0040e2823cc59b35648bea9813fda5fa",
+    "dqnlab/replay_learning.py": "0661ef5882e6a7627f50611a16fa4f5767f10a47005c6d8a1b0999783551be14",
+    "dqnlab/train_factorial.py": "b05d1de3e7d9bd75c36f9fe70f5e4da012989524e7fcd6f6b2715d2f70ca94b6",
+    "models/n3/config.json": "c37ef594874e6d1f6b39fa95eded05d739fe54225265010913185445e54c69a1",
+    "models/n3/dqn_seed_19.json": "bd498ad039bfc02fbd69089c220f0b65fd1860fd3955e078ec8c48b52b28e5c8",
+    "models/n3/dqn_seed_42.json": "c130bd71564c953f23e79afb0339ed81c195d842295c7510ca1ef47b092df9e9",
+    "models/n3/dqn_seed_7.json": "c60fb5bfaa0c67bbf30a86d4767273d3e9e0db1d4a19bc4e3bfd67fc7e9649b9",
+    "models/n3/pooled_metrics.json": "01fc5ed3ed0f19bcf42d4a604ea510df454fbfa1878503b174be25769e68f61e",
+    "data/NSW1_2025_30min.csv": "d6937f1fe311047954f578b59d5017a2f7bea6550644869d2aa801fe6de5b42f",
+    "data/NSW1_2026_OctNov_ROUND3_AUDIT_30min.csv": "db681e528e0758b1db01353db021ad255754983c6fde58ffb0930c8f188e89d8",
+    "data/NSW1_2026_Q1_30min.csv": "934123bbaa2e5bce47a93ffd30866a0f8b4fa8e17f14e60e823efb3ccef59e40",
+    "data/NSW1_2026_Q2_SEALED_30min.csv": "c9a3990fe46b563b5f465563bb87b1ac0f5014a1e390bb7f8fea6dbaf490cab1",
+    "data/NSW1_2026_Q3_ROUND2_AUDIT_30min.csv": "14dbbd7575630077d0d36f4760e3d7c6e4293ea6c6aa208976c62ca2df690526",
+    "data/provenance_2025.json": "64b3915458928bae87b7569772d1b0c29d45a05e2d76636c314aaaf19994b6ee",
+    "data/provenance_2026.json": "f6ebb796c1bf4ada905ce7487c6fa7d1ad447cb89d285cbc15dc1aab10162f3b",
+    "data/provenance_2026_OctNov.json": "40ea9938eb7a796db7f7b3ca08550f40c7b86973f3d54014dbd971a04d489749",
+    "data/provenance_2026_Q3.json": "4a006a11d4531be7e2fea85b9e26603cc013b5d8963b9e6156bb49c67d5179ea"
+  }
+}

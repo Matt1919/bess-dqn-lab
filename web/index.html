@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Interactive battery dispatch with original 3-step Double DQN and real Australian electricity prices. MIT source, default data and CSV analysis.">
+  <title>BESS DQN Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-3.1.0.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./">BESS DQN Lab</a><nav><a href="https://github.com/Matt1919/bess-dqn-lab">GitHub · MIT</a><label class="sr-only" for="language">Language</label><select id="language"><option value="en">English</option><option value="zh">中文</option></select></nav></header>
+<main>
+  <div class="intro"><p class="eyebrow">40 MWh / 10 MW · ORIGINAL N3</p><h1 data-en="Follow the battery's decisions." data-zh="看清每一次充放电决策。">Follow the battery's decisions.</h1><p data-en="Explore real Australian prices with a reproducible 3-step Double DQN. Run the saved model or bring your own price data." data-zh="用可复现的 3-step Double DQN 分析澳洲真实电价，运行默认模型或导入自己的数据。">Explore real Australian prices with a reproducible 3-step Double DQN. Run the saved model or bring your own price data.</p></div>
+  <div class="tabs" role="tablist" aria-label="Workspace"><button class="active" data-page="demo" data-en="Default demo" data-zh="默认演示">Default demo</button><button data-page="upload" data-en="Your CSV" data-zh="上传分析">Your CSV</button><button data-page="train" data-en="Train locally" data-zh="本地训练">Train locally</button><button data-page="about" data-en="Model & evidence" data-zh="模型与证据">Model & evidence</button></div>
+  <div id="runtime" role="status" aria-live="polite">Loading browser Python runtime… / 正在加载浏览器 Python 环境…</div>
+  <section id="demo" class="panel">
+    <p class="notice" data-en="Historical development data, already examined during research. These results are not a fresh holdout or a profit forecast." data-zh="这些历史数据已用于开发；结果不是新的独立检验，也不是盈利预测。">Historical development data, already examined during research. These results are not a fresh holdout or a profit forecast.</p>
+    <div class="controls"><label><span data-en="Model seed" data-zh="随机种子">Model seed</span><select id="seed"><option>7</option><option>19</option><option>42</option></select></label><label><span data-en="Period" data-zh="时期">Period</span><select id="period"><option value="month">2026 January / 1 月</option><option value="full">2026 January–November / 1–11 月</option></select></label><button id="run-demo" class="primary" disabled data-en="Run default model" data-zh="运行默认模型">Run default model</button></div>
+  </section>
+  <section id="upload" class="panel" hidden>
+    <h2 data-en="Use your own prices" data-zh="分析自己的电价">Use your own prices</h2><p data-en="CSV: timestamp, price_aud_mwh. Complete days, 30-minute intervals, AUD/MWh, fixed AEST (UTC+10), no timezone suffix. First day is warm-up; at least two days, up to 5 MB." data-zh="CSV 两列：timestamp、price_aud_mwh。完整日、30 分钟间隔、AUD/MWh、固定 AEST（UTC+10）、无时区后缀。第一天预热，至少两天，最大 5 MB。">CSV: timestamp, price_aud_mwh. Complete days, 30-minute intervals, AUD/MWh, fixed AEST (UTC+10), no timezone suffix. First day is warm-up; at least two days, up to 5 MB.</p>
+    <p><a href="data/examples/nsw1_week.csv" download data-en="Download a working example CSV" data-zh="下载可用示例 CSV">Download a working example CSV</a></p><div class="controls"><label><span data-en="Price CSV" data-zh="电价 CSV">Price CSV</span><input id="csv" type="file" accept=".csv,text/csv"></label><label><span data-en="Model seed" data-zh="随机种子">Model seed</span><select id="upload-seed"><option>7</option><option>19</option><option>42</option></select></label><button id="run-upload" class="primary" disabled data-en="Analyze CSV" data-zh="分析 CSV">Analyze CSV</button></div>
+    <p class="notice" data-en="This is transfer analysis with the 2025 NSW1 model, not retraining. In this browser demo, your CSV is processed locally on your device and is not sent to a server." data-zh="这是使用 2025 年 NSW1 模型的迁移分析，不是重新训练。本在线演示在你的浏览器内处理 CSV，不将文件发送到服务器。">This is transfer analysis with the 2025 NSW1 model, not retraining. In this browser demo, your CSV is processed locally on your device and is not sent to a server.</p>
+  </section>
+  <section id="train" class="panel" hidden>
+    <h2 data-en="Train new weights with the full Python app" data-zh="用完整 Python 程序训练新权重">Train new weights with the full Python app</h2><p data-en="Training uses the original N3 trainer for 160 episodes per seed. The downloadable Streamlit app supports both default-data and user-data training. PyTorch training does not run in this browser demo." data-zh="原 N3 训练器每个种子运行 160 回合。下载后的 Streamlit 程序支持默认数据和用户数据训练。此浏览器演示不运行 PyTorch 训练。">Training uses the original N3 trainer for 160 episodes per seed. The downloadable Streamlit app supports both default-data and user-data training. PyTorch training does not run in this browser demo.</p>
+    <pre>git clone https://github.com/Matt1919/bess-dqn-lab.git
+cd bess-dqn-lab
+python -m venv .venv
+# Activate: Windows .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements-train.txt
+python -m streamlit run app.py</pre>
+    <p data-en="Or reproduce all three original seeds from the terminal:" data-zh="或在终端复现三个原种子：">Or reproduce all three original seeds from the terminal:</p><pre>python -m dqnlab.cli train --seeds 7 19 42 --output runs/reproduce
+python scripts/verify_release.py --training-run runs/reproduce</pre><p><a href="https://github.com/Matt1919/bess-dqn-lab/blob/main/docs/TRAINING.md" data-en="Training guide and custom CSV splits" data-zh="训练指南与自定义数据划分">Training guide and custom CSV splits</a></p>
+  </section>
+  <section id="about" class="panel" hidden>
+    <h2 data-en="A retained research baseline" data-zh="保留的研究基线">A retained research baseline</h2><p data-en="Double DQN · 3-step returns · uniform replay · 5–32–32–3 network. Actions: idle, charge 10 MW, discharge 10 MW. The same original Python inference and battery functions run here through Pyodide." data-zh="Double DQN · 三步回报 · 均匀回放 · 5–32–32–3 网络。动作：空闲、充电 10 MW、放电 10 MW。此网页通过 Pyodide 运行原 Python 推理与电池函数。">Double DQN · 3-step returns · uniform replay · 5–32–32–3 network. Actions: idle, charge 10 MW, discharge 10 MW. The same original Python inference and battery functions run here through Pyodide.</p>
+    <p data-en="Battery: 40 MWh / 10 MW, SOC 20–80%, 95% charge/discharge efficiency. Each day begins and ends at 20 MWh. The policy sees the previous interval's price, not the current settlement price." data-zh="电池：40 MWh / 10 MW，SOC 20–80%，充放电效率各 95%，每天起止电量 20 MWh。策略读取上一间隔电价，而非当期结算电价。">Battery: 40 MWh / 10 MW, SOC 20–80%, 95% charge/discharge efficiency. Each day begins and ends at 20 MWh. The policy sees the previous interval's price, not the current settlement price.</p>
+    <p class="notice" data-en="About 48.47% of actions require physical correction. N3 has unresolved risk tradeoffs. It is not a live controller; return excludes capital costs, fixed O&M, fees and taxes." data-zh="约 48.47% 的动作需要物理约束修正，风险权衡仍未解决。它不是实时控制器；收益不含初始投资、固定运维、费用和税费。">About 48.47% of actions require physical correction. N3 has unresolved risk tradeoffs. It is not a live controller; return excludes capital costs, fixed O&M, fees and taxes.</p>
+    <button id="verify" disabled data-en="Verify all three seeds in this browser" data-zh="在浏览器核验三个种子">Verify all three seeds in this browser</button><pre id="verification" hidden></pre><p><a href="https://github.com/Matt1919/bess-dqn-lab/blob/main/docs/RESULTS.md" data-en="Full results and limitations" data-zh="完整结果和限制">Full results and limitations</a></p>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <section id="results" hidden>
+    <p id="result-source" class="eyebrow"></p>
+    <div class="metrics"><article><p data-en="Net operating return" data-zh="净运行收益">Net operating return</p><strong id="net"></strong></article><article><p data-en="Max daily drawdown" data-zh="日收益曲线最大回撤">Max daily drawdown</p><strong id="drawdown"></strong></article><article><p data-en="Action corrections" data-zh="动作修正率">Action corrections</p><strong id="corrections"></strong></article><article><p data-en="Worst day" data-zh="最差单日收益">Worst day</p><strong id="worst"></strong></article></div>
+    <p class="muted" data-en="Net return deducts A$1.10/MWh of absolute AC throughput only. Positive power means charging. This is simulated operating cashflow." data-zh="净收益仅扣除交流侧吞吐量每 MWh 1.10 澳元的成本；正功率表示充电。这里展示的是模拟运行现金流。">Net return deducts A$1.10/MWh of absolute AC throughput only. Positive power means charging. This is simulated operating cashflow.</p>
+    <div id="return-chart" class="chart"></div><div class="controls"><label><span data-en="Inspect one day" data-zh="查看一天">Inspect one day</span><select id="day"></select></label><button id="download" data-en="Download results ZIP" data-zh="下载结果 ZIP">Download results ZIP</button></div>
+    <div id="price-chart" class="chart"></div><div id="power-chart" class="chart"></div><div id="soc-chart" class="chart"></div>
+    <details><summary data-en="Q values and cost breakdown" data-zh="Q 值与成本分解">Q values and cost breakdown</summary><label><span data-en="Half-hour interval" data-zh="半小时间隔">Half-hour interval</span><input id="interval" type="range" min="0" max="47" value="0"></label><p id="q"></p><p class="muted" data-en="Q is a scaled discounted-return estimate, not AUD or a probability." data-zh="Q 是归一化折扣回报估计，不是澳元或概率。">Q is a scaled discounted-return estimate, not AUD or a probability.</p><pre id="costs"></pre></details>
+  </section>
+</main><footer><p>Code & weights: MIT · Prices: Australian Energy Market Operator (AEMO).</p><p data-en="No AEMO or UNSW endorsement. Python packages and charts load from public CDNs; price-file analysis stays in this browser." data-zh="本项目不代表 AEMO 或 UNSW。Python 环境和图表从公共 CDN 加载，价格文件分析在浏览器内完成。">No AEMO or UNSW endorsement. Python packages and charts load from public CDNs; price-file analysis stays in this browser.</p><a href="https://github.com/Matt1919/bess-dqn-lab/blob/main/DATA_LICENSE.md">Data attribution</a></footer>
+</body></html>

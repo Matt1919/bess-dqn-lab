@@ -1,0 +1,40 @@
+{
+  "experiment": "N3",
+  "cell": {
+    "n_step": 3,
+    "per": false
+  },
+  "baseline": "original B0",
+  "created_utc": "2026-12-06T11:10:47.118245+00:00",
+  "config": {
+    "mask": false,
+    "features": "original5",
+    "episodes": 160
+  },
+  "protocol_sha256": "e048f43c53f4222f518457e7e37d1e6a4e760469e3a30eb395546e103036ddce",
+  "code_sha256": {
+    "agent.py": "88fdb4e31b42485a8dae7482120cf8eca1e85bb37fc8b33393f3255888f553f3",
+    "architecture.py": "1b94969b489bde033cbdf6c2e2c16f28135c88c3ea0635cc2c427519499680e3",
+    "core.py": "d133e9be46b1d71ed9d5de6610990706e1fe8dd2588de7513253a88ab3869f3b",
+    "data.py": "01f95c92ecf5f2c11ca685857b50c736fc3bbb74411010c24674a8c399f849c6",
+    "evaluation.py": "8791eb63beff8515fd2c5a433e96f3ba0040e2823cc59b35648bea9813fda5fa",
+    "fetch_data.py": "51b5e95431911afd494d93c50c154a7f234c6991621a55486c59e0449e63a8be",
+    "partial_power.py": "5ce0ae99e75a67a2e5efbab8f578f1fc6e2455b2f1fd695d1250661f4b211afd",
+    "replay_learning.py": "0661ef5882e6a7627f50611a16fa4f5767f10a47005c6d8a1b0999783551be14",
+    "report.py": "2ec5e599b82d52ee74de2d519f2cf023d4622f8d41f9158da18690862e592e0c",
+    "report_round2.py": "259f99b9dea6062bdc407fa205908fc6294e751345c16e398f4317853db97f72",
+    "report_round3.py": "1a53a4d1226c751cfb080640669f4316e5ce417585dd6a674bc8457da0aabe38",
+    "round.py": "0efc684945c06ecbc580d167b8440e1d704418b9ed2856651bbd98f356356912",
+    "round2.py": "f57f5b43150267fa807ba7aa4d779184ca8ef283c0849ebfc90f02c0e3fb1af7",
+    "round3.py": "cc41c55b3da1a585fb2633a7ab60d762fde801a488e33e02f7303e68adb5c6ba",
+    "round4.py": "7046373ec63441f77eddf5673684344874dbd2dfa5731b9dad1cec7cbd99afc3",
+    "train.py": "f30530977c9d18ec2e2b6b7ca569e82042a3464b5fb10f040f0a53be7ed50852",
+    "train_architecture.py": "3ab6950fe866fa7626aec814620c2a12f755294be3649c41af25f742f58c3557",
+    "train_factorial.py": "b05d1de3e7d9bd75c36f9fe70f5e4da012989524e7fcd6f6b2715d2f70ca94b6",
+    "train_partial.py": "5a08bdf2d9be36811585100f3ccb18966d24a8f4f003cdb568f8def01e8f9efb",
+    "__init__.py": "baeec6b34c21ea49846b7e94dd689d4582b1ac6d29447ec245a7ad7026aec9ef"
+  },
+  "train_sha256": "b3f7740d318b5a6a3e63316330ae270c99e198f5e21bff417b62cb64c611a351",
+  "validation_sha256": "75498da5d920b2f9c1da89f93098a3baae392fa753797faa5f165013d0434d1c",
+  "fresh_test_used": false
+}
