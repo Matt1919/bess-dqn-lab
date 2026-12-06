@@ -3,7 +3,7 @@ on: [push]
 permissions:
   contents: read
 jobs:
-  compatibility:
+  common-path:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,18 +17,17 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path diagnosis-results -Force
           Get-CimInstance Win32_Processor | Select-Object Name,Manufacturer,NumberOfCores,NumberOfLogicalProcessors | ConvertTo-Json | Set-Content diagnosis-results/cpu.json
-      - name: Initial forward pass with identical inputs and weights
-        run: python diagnostics/micro_forward.py --input diagnostics/micro-input.json --output diagnosis-results/micro-default.json
-      - name: Same forward pass using MKL compatible path
+      - name: MKL compatible with native ATen path
         env:
           MKL_CBWR: COMPATIBLE
-        run: python diagnostics/micro_forward.py --input diagnostics/micro-input.json --output diagnosis-results/micro-compatible.json
-      - name: Unchanged trainer using MKL compatible path
+        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/native-aten
+      - name: Same machine and MKL path, constrain only ATen to AVX2
         env:
           MKL_CBWR: COMPATIBLE
-        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/compatible
+          ATEN_CPU_CAPABILITY: avx2
+        run: python diagnostics/trace_training.py --repo . --output diagnosis-results/avx2-aten
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: n3-compatible-path-diagnosis
+          name: n3-common-path-diagnosis
           path: diagnosis-results
