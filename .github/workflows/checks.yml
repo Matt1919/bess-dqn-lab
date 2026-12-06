@@ -31,6 +31,10 @@ jobs:
       - run: python -m dqnlab.cli train --seeds 7 19 42 --output runs/ci-reproduction
       - run: python scripts/verify_release.py --training-run runs/ci-reproduction --output runs/verification.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: training-verification
-          path: runs/verification.json
+          path: |
+            runs/verification.json
+            runs/ci-reproduction/model_seed_*.json
+            runs/ci-reproduction/run.json

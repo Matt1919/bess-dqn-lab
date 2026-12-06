@@ -102,6 +102,11 @@ fresh holdout**. N3 was retained as a research baseline; it did not dominate the
 one-step baseline on every historical risk metric. A high correction rate remains
 an unresolved limitation, and no live-market performance is claimed.
 
+Exact retraining was reproduced on the original machine. Hosted Linux and Windows
+runners complete training but can produce different weights; the strict CI
+retraining audit reports this as a failure, not a pass. It preserves comparison
+artifacts and never replaces the default models. See [reproducibility limits](docs/REPRODUCIBILITY.md).
+
 Return deducts a simple A$1.10/MWh AC-throughput cost. It excludes capital costs,
 fixed O&M, bidding/settlement fees, taxes, outages and a detailed aging model.
 This app uses lagged observed prices; it is not a price-forecasting product.

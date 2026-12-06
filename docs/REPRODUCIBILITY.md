@@ -43,3 +43,16 @@ https://github.com/Matt1919/bess-dqn-lab/actions/runs/47662530000 . No tolerance
 relaxed and no weights were replaced. Cross-platform training is functional,
 but exact new weights are not guaranteed. Fixed-model inference passed on both
 operating systems and in the browser.
+
+The hosted Windows runner also completed training but did not reproduce all
+weights/history byte-for-byte, even using the same Torch build. Its Python build
+and hardware differ from the original machine. This audit remains strict: it
+still fails on a mismatch and uploads the comparison report and new models for
+inspection. No numerical tolerance or acceptance rule was relaxed. The exact
+source of the training divergence has not been isolated.
+
+Use the bundled models for the published baseline results. Retraining is a real
+new run whose output can differ on another machine. The application does not
+automatically replace or promote the bundled weights. The release's fixed-model
+inference, constraints, CSV flows and local reference retraining are separately
+verified; an exact cross-machine training guarantee is not part of this release.
