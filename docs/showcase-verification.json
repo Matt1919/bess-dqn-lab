@@ -1,0 +1,49 @@
+{
+  "baseline_files_verified": 21,
+  "period": "2026 January-November, known development data",
+  "seeds": [
+    7,
+    19,
+    42
+  ],
+  "metrics": {
+    "mean_return": 446968.6684357903,
+    "minimum_seed_return": 364876.97359007475,
+    "seed_return_standard_deviation": 58493.54386076487,
+    "worst_daily_return": -1160.8954408204345,
+    "worst_5percent_daily_mean": -437.147826840287,
+    "maximum_drawdown": 1760.8974287873134,
+    "projection_rate": 0.4846556886227545,
+    "forced_restoration_rate": 0.001122754491017964,
+    "nonfallback_projection_rate": 0.48353293413173654,
+    "revenue_aud": 474348.06064723997,
+    "degradation_aud": 27379.392211449678,
+    "grid_throughput_mwh": 24890.356555863345,
+    "days": 334,
+    "seeds": 3
+  },
+  "differences_from_original": {
+    "mean_return": 0.0,
+    "minimum_seed_return": 0.0,
+    "seed_return_standard_deviation": 0.0,
+    "worst_daily_return": 0.0,
+    "worst_5percent_daily_mean": 0.0,
+    "maximum_drawdown": 0.0,
+    "projection_rate": 0.0,
+    "forced_restoration_rate": 0.0,
+    "nonfallback_projection_rate": 0.0
+  },
+  "figure_date": "2026-12-07",
+  "release_commit_before_documentation_update": "a74ce595ca80fc77dc9ddeede5bf872041555171",
+  "representative_day": {
+    "date": "2026-07-21",
+    "seed": 7,
+    "selection": "closest to median daily return among 334 days"
+  },
+  "training_curves": "Original saved validation history, September-October 2025; no retraining",
+  "figure_sha256": {
+    "n3-daily-dispatch.png": "b3822be0eb616f5b62566935c80f383fdc76ce1277748b29e1b75280c4294951",
+    "n3-operating-value.png": "b8e89c5e18be5ca3847c30f21ebae9c87d52190d65db1ce1b30681f94c82713d",
+    "n3-training-and-risk.png": "41ac5395fb05c965186d17a4f28a94a5351de07307cc25d9fcbd1b5ca70b5582"
+  }
+}

@@ -16,6 +16,32 @@ training is available in the local Streamlit app and CLI, not in the browser dem
 
 ![Default N3 demo](docs/images/demo.png)
 
+## Recorded runs
+
+These figures use the **unchanged released N3 models** and NSW1 prices from
+January–November 2026 (334 days). This is previously inspected development data,
+not a fresh holdout or live trading. Values deduct the A$1.10/MWh throughput cost,
+but exclude trading fees, capital costs and detailed battery aging.
+
+**One day of dispatch:** price available to the agent, executed power and SOC.
+Seed 7, 21 July 2026, selected as the day closest to that seed's median daily return.
+
+![N3 daily dispatch: observed and settlement prices, charge/discharge power and SOC](docs/images/n3-daily-dispatch.png)
+
+**Full-period results:** all three seeds are shown, including their variation and
+the remaining 48.47% action-correction rate.
+
+![N3 cumulative operating return across three seeds](docs/images/n3-operating-value.png)
+
+**Training and risk:** the saved validation curves show checkpoint selection;
+the risk figures summarize the 334-day replay, not the validation period.
+
+![N3 saved training curves and downside-risk metrics](docs/images/n3-training-and-risk.png)
+
+Read [costs and physical assumptions](docs/COSTS_AND_ASSUMPTIONS.md) for what the
+return includes, or [open the interactive demo](https://matt1919.github.io/bess-dqn-lab/).
+Figure provenance and checks are in [showcase verification](docs/showcase-verification.json).
+
 ## What you can do
 
 - **Demo:** inspect price, requested/actual power, SOC, return and Q values.
