@@ -18,10 +18,9 @@ training is available in the local Streamlit app and CLI, not in the browser dem
 
 ## Recorded runs
 
-These figures use the **unchanged released N3 models** and NSW1 prices from
-January–November 2026 (334 days). This is previously inspected development data,
-not a fresh holdout or live trading. Values deduct the A$1.10/MWh throughput cost,
-but exclude trading fees, capital costs and detailed battery aging.
+Every 30 minutes N3 uses the previous interval’s price, battery charge and time of day to choose whether to charge, discharge or hold. Over 334 days of NSW1 prices (January–November 2026), the three training seeds averaged **A$446,968.67** in net operating return, **34.62% above** a fixed price rule (A$332,022.58). Battery constraints adjusted **48.47%** of N3’s power requests on average.
+
+The rule charges below the training-period 25th price percentile, discharges above the 75th, and holds otherwise. Both strategies use the same battery and pay A$1.10 per MWh charged or discharged. The replay period was used during development. Returns exclude trading fees, fixed operating costs and capital costs.
 
 **One day of dispatch:** price available to the agent, executed power and SOC.
 Seed 7, 21 July 2026, selected as the day closest to that seed's median daily return.
